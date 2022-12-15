@@ -251,7 +251,7 @@ export const Operation: OperationInterface = {
       }
 
       case 'insert_text': {
-        return { ...op, type: 'remove_text' }
+        return { ...op, type: 'remove_text', path: Path.previous(op.path) }
       }
 
       case 'merge_node': {
