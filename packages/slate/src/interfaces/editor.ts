@@ -20,6 +20,7 @@ import {
   Text,
 } from '..'
 import {
+  APPLYING_NORMALIZATIONS,
   DIRTY_PATHS,
   NORMALIZING,
   PATH_REFS,
@@ -317,6 +318,14 @@ export const Editor = {
 
   insertText(editor: Editor, text: string): void {
     editor.insertText(text)
+  },
+
+  /**
+   * Check if the editor is currently applying normalizations.
+   */
+  isApplyingNormalizations(editor: Editor): boolean {
+    const isApplying = APPLYING_NORMALIZATIONS.get(editor)
+    return isApplying === undefined ? false : isApplying
   },
 
   /**
@@ -746,6 +755,8 @@ export const Editor = {
       return
     }
 
+    const isApplying = Editor.isApplyingNormalizations(editor)
+    APPLYING_NORMALIZATIONS.set(editor, true)
     Editor.withoutNormalizing(editor, () => {
       const max = getDirtyPaths(editor).length * 42 // HACK: better way?
       let m = 0
@@ -763,6 +774,7 @@ export const Editor = {
         m++
       }
     })
+    APPLYING_NORMALIZATIONS.set(editor, false)
   },
 
   /**
