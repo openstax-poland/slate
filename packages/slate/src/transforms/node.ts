@@ -142,10 +142,16 @@ export const NodeTransforms = {
       match?: (node: Node) => boolean
       mode?: 'all' | 'highest' | 'lowest'
       voids?: boolean
+      reverse?: boolean
     } = {}
   ) {
     Editor.withoutNormalizing(editor, () => {
-      const { at = editor.selection, mode = 'lowest', voids = false } = options
+      const {
+        at = editor.selection,
+        mode = 'lowest',
+        voids = false,
+        reverse = false,
+      } = options
       let { match } = options
 
       if (match == null) {
@@ -158,7 +164,7 @@ export const NodeTransforms = {
         return
       }
 
-      const matches = Editor.nodes(editor, { at, match, mode, voids })
+      const matches = Editor.nodes(editor, { at, match, mode, voids, reverse })
       const pathRefs = Array.from(matches, ([, p]) => Editor.pathRef(editor, p))
 
       for (const pathRef of pathRefs) {
